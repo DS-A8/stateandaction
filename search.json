@@ -1,0 +1,121 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "State & Action",
+    "section": "",
+    "text": "State & Action is a research portfolio exploring mathematical modeling, optimization, control and learning in real decision systems.\nThe objective is to understand how organizations can make better decisions when information, time and resources are limited.\nOur approach begins with the decision problem itself: formulate the objective, identify the constraints, exploit the mathematical structure, and introduce learning where it provides additional value."
+  },
+  {
+    "objectID": "index.html#current-research",
+    "href": "index.html#current-research",
+    "title": "State & Action",
+    "section": "Current research",
+    "text": "Current research\n\nLearning when to stop\nResource-aware sequential experimental design for battery fast-charging optimization.\nBuilding upon the published research of Attia et al. (2020), this project investigates how adaptive stopping, historical knowledge and reinforcement learning can improve experimental efficiency.\nIn a simulation-based evaluation of 5,000 paired campaigns, the combined approach reduced mean experimental duration from 16 to 7.4 days while improving recommendation quality relative to the original fixed-budget simulation benchmark.\nExplore the research project"
+  },
+  {
+    "objectID": "index.html#research-philosophy",
+    "href": "index.html#research-philosophy",
+    "title": "State & Action",
+    "section": "Research philosophy",
+    "text": "Research philosophy\nStart with the decision problem. Understand its structure. Use the simplest adequate solution method. Introduce learning where uncertainty or computational complexity justifies it."
+  },
+  {
+    "objectID": "battery-optimization.html",
+    "href": "battery-optimization.html",
+    "title": "Learning when to stop",
+    "section": "",
+    "text": "Developing high-performance battery charging protocols requires expensive experimentation, limited laboratory capacity and decisions under uncertainty.\nThis research investigates how sequential decision modeling, belief estimation and reinforcement learning can improve the economic efficiency of battery development campaigns.\nBuilding upon the published closed-loop optimization framework of Attia et al. (2020), we extend experimental allocation into an adaptive stopping problem: given our current knowledge, is another experimental round worth its cost?\n\n\nAt an illustrative experimental cost of five lifetime-cycle equivalents per round, the combined approach using an empirical belief and fitted Q-learning achieved the following results relative to the original fixed-budget simulation benchmark:\n\n\n\nMetric\nFixed budget\nAdaptive approach\nReduction\n\n\n\n\nMean campaign duration\n16 days\n7.40 days\n53.7%\n\n\nScheduled battery tests\n192\n88.82\n53.7%\n\n\nMean recommendation regret\n40.41\n24.84\n38.5%\n\n\nEconomic objective\n60.41\n34.09\n43.6%\n\n\n\nResults are based on 5,000 paired simulated campaigns. Duration estimates assume four days per experimental round and 48 parallel testing channels.\nThe economic improvement was 26.327 lifetime-cycle equivalents, with a paired 95% bootstrap confidence interval of [25.146, 27.476].\nThese are simulation-based findings, not independently demonstrated reductions in physical battery development time."
+  },
+  {
+    "objectID": "battery-optimization.html#research-overview",
+    "href": "battery-optimization.html#research-overview",
+    "title": "Learning when to stop",
+    "section": "",
+    "text": "Developing high-performance battery charging protocols requires expensive experimentation, limited laboratory capacity and decisions under uncertainty.\nThis research investigates how sequential decision modeling, belief estimation and reinforcement learning can improve the economic efficiency of battery development campaigns.\nBuilding upon the published closed-loop optimization framework of Attia et al. (2020), we extend experimental allocation into an adaptive stopping problem: given our current knowledge, is another experimental round worth its cost?\n\n\nAt an illustrative experimental cost of five lifetime-cycle equivalents per round, the combined approach using an empirical belief and fitted Q-learning achieved the following results relative to the original fixed-budget simulation benchmark:\n\n\n\nMetric\nFixed budget\nAdaptive approach\nReduction\n\n\n\n\nMean campaign duration\n16 days\n7.40 days\n53.7%\n\n\nScheduled battery tests\n192\n88.82\n53.7%\n\n\nMean recommendation regret\n40.41\n24.84\n38.5%\n\n\nEconomic objective\n60.41\n34.09\n43.6%\n\n\n\nResults are based on 5,000 paired simulated campaigns. Duration estimates assume four days per experimental round and 48 parallel testing channels.\nThe economic improvement was 26.327 lifetime-cycle equivalents, with a paired 95% bootstrap confidence interval of [25.146, 27.476].\nThese are simulation-based findings, not independently demonstrated reductions in physical battery development time."
+  },
+  {
+    "objectID": "battery-optimization.html#experimental-efficiency-explorer",
+    "href": "battery-optimization.html#experimental-efficiency-explorer",
+    "title": "Learning when to stop",
+    "section": "Experimental efficiency explorer",
+    "text": "Experimental efficiency explorer\nThe original study demonstrated the potential of accelerated, closed-loop experimentation to identify promising charging protocols within a 16-day campaign.\nOur extension investigates whether experimental campaigns can terminate earlier when the expected value of additional information no longer justifies its cost.\nSelect an experimental cost and performance metric to compare fixed-budget, Bayesian and learned stopping strategies.\n\n\nThe number of tests represents scheduled battery experiments, not necessarily unique charging protocols. Retesting is permitted across rounds.\nThe zero-experiment benchmark represents a recommendation based exclusively on historical knowledge. It is an external comparison rather than an admissible policy in the mandatory-first-batch formulation.\nDownload the experimental efficiency data"
+  },
+  {
+    "objectID": "battery-optimization.html#research-contributions",
+    "href": "battery-optimization.html#research-contributions",
+    "title": "Learning when to stop",
+    "section": "Research contributions",
+    "text": "Research contributions\nThe investigation distinguishes three complementary sources of value:\n\nSequential decision modeling: make experimental budget consumption an explicit decision rather than a predetermined constraint.\nBelief estimation: improve the representation of battery performance and uncertainty using historical simulated knowledge.\nReinforcement learning: approximate the immediate and future value of experimental information from simulated experience.\n\nThe objective is not to establish that reinforcement learning is always superior to classical optimization. It is to investigate when additional decision-making sophistication creates measurable value."
+  },
+  {
+    "objectID": "battery-optimization.html#mathematical-formulation",
+    "href": "battery-optimization.html#mathematical-formulation",
+    "title": "Learning when to stop",
+    "section": "Mathematical formulation",
+    "text": "Mathematical formulation\nThe experimental environment contains 224 candidate fast-charging protocols. Each protocol has an unknown expected battery lifetime.\nThe controller maintains a Gaussian belief over these lifetimes:\n\\[\nb_t=(\\mu_t,\\Sigma_t,T-t).\n\\]\nAfter a mandatory initial batch, the controller can stop and recommend a charging protocol or continue with another batch of 48 experiments.\nObservations update the belief through Bayesian conditioning:\n\\[\ny_t=H_t f+w_t,\n\\qquad\nw_t\\sim\\mathcal{N}(0,\\sigma^2I).\n\\]\nHere, \\(f\\) represents the latent protocol lifetimes and \\(H_t\\) selects the tested protocols.\nThe objective balances experimental resource consumption against recommendation quality:\n\\[\n\\min_\\pi\n\\mathbb{E}_\\pi[c_e\\tau+R_\\tau],\n\\]\nwhere \\(c_e\\) is the cost per experimental round, \\(\\tau\\) is the stopping stage, and\n\\[\nR_\\tau=\\max_i f_i-f_{\\hat{i}_\\tau}\n\\]\nis the regret associated with the recommended protocol.\nUnder the Bayesian model, the expected stopping loss is\n\\[\ng(b)=\n\\mathbb{E}[\\max_i f_i\\mid b]\n-\\max_i\\mu_i.\n\\]\nThe corresponding Bellman equation is\n\\[\nV_t(b)=\n\\min\\left\\{\ng(b),\nc_e+\\mathbb{E}[V_{t+1}(b')\\mid b]\n\\right\\}.\n\\]\nThe formulation creates value independently of the solution method. Classical dynamic programming would be a natural approach if the Bellman recursion were computationally tractable.\nContinuous observations, high-dimensional beliefs and outcome-dependent experimental allocations motivate approximate value functions."
+  },
+  {
+    "objectID": "battery-optimization.html#learning-the-value-of-experimentation",
+    "href": "battery-optimization.html#learning-the-value-of-experimentation",
+    "title": "Learning when to stop",
+    "section": "Learning the value of experimentation",
+    "text": "Learning the value of experimentation\nThree adaptive stopping approaches were investigated:\n\nBayesian myopic stopping estimates the expected immediate improvement under the current belief.\nLearned myopic stopping estimates realized immediate information value from simulated campaign experience.\nFitted Q-learning additionally estimates the value of future continuation decisions.\n\nThe learned methods use a compact 22-feature representation of the belief and proposed experimental batch, together with the experimental cost.\nThe continuation reward is defined as\n\\[\nr_t=R_t-R_{t+1}-c_e.\n\\]\nThis reward telescopes across the remaining campaign, connecting local learning targets to the original economic objective.\nFitted Q-learning uses backward, stage-dependent regression and cross-fitted continuation targets."
+  },
+  {
+    "objectID": "battery-optimization.html#improving-belief-quality",
+    "href": "battery-optimization.html#improving-belief-quality",
+    "title": "Learning when to stop",
+    "section": "Improving belief quality",
+    "text": "Improving belief quality\nInitial experiments revealed discrepancies between Bayesian estimates of information value and realized improvements.\nThis motivated a comparison of three belief models:\n\nThe original stationary Gaussian belief.\nA calibrated stationary Gaussian belief.\nAn empirical Gaussian belief estimated from 5,000 simulated historical landscapes.\n\nThe empirical belief reduced mean posterior RMSE after four experimental rounds from 74.631 to 29.938 cycles in an independent diagnostic experiment.\n\n\nThese diagnostic comparisons allow experimental allocations to differ between belief models. The improvements therefore reflect the combined effects of belief estimation and belief-dependent information acquisition.\nThe empirical prior exploits recurring structure in the simulated landscape distribution. Its transferability to new physical battery chemistries has not been established."
+  },
+  {
+    "objectID": "battery-optimization.html#where-does-the-economic-value-come-from",
+    "href": "battery-optimization.html#where-does-the-economic-value-come-from",
+    "title": "Learning when to stop",
+    "section": "Where does the economic value come from?",
+    "text": "Where does the economic value come from?\nAt experimental cost five, holding the empirical belief fixed, optimizing the fixed experimental horizon and introducing Bayesian adaptive stopping reduced the mean economic objective from 40.397 to 35.481 without requiring a learned stopping controller.\nLearning immediate information value produced an additional improvement of 1.542 cycle equivalents.\nThe incremental advantage of nonmyopic fitted Q-learning was smaller and depended on experimental cost and belief quality.\n\n\nPositive differences favor the candidate method. Horizontal intervals represent pointwise 95% paired bootstrap confidence intervals based on 10,000 resamples.\nThe randomized-landscape analysis helps distinguish performance on recurring original simulator structures from performance on synthetic variations.\nDownload the statistical comparison data\n\nInterpretation\nImproving belief quality provided the largest economic improvement along the evaluated comparison path.\nLearning immediate information value remained useful at intermediate experimental costs. Nonmyopic planning provided additional measurable benefits in some conditions, but did not consistently outperform learned myopic stopping.\nA larger industrial problem involving longer horizons, more complex allocations and interdependent development decisions could strengthen the motivation for learned sequential control. This remains a research hypothesis rather than an established result."
+  },
+  {
+    "objectID": "battery-optimization.html#business-implications",
+    "href": "battery-optimization.html#business-implications",
+    "title": "Learning when to stop",
+    "section": "Business implications",
+    "text": "Business implications\nThe project addresses experimental investment under uncertainty.\nPotential industrial benefits include:\n\nGreater laboratory productivity through reduced experimental resource consumption.\nEarlier technical decisions and shorter exploratory development campaigns.\nImproved utilization of historical experimental knowledge.\nMore systematic decisions about whether additional information justifies its acquisition cost.\n\nExperimental costs are expressed in lifetime-cycle equivalents. A company could calibrate these costs using laboratory expenditure, production volumes and the commercial value of battery durability.\nThe results suggest that businesses should improve their information models and decision formulations before assuming that increasingly complex learning algorithms will provide additional economic value.\n\nShould experimentation begin at all?\nThe empirical prior alone achieved a mean recommendation regret of 30.944 cycles.\nAt every positive experimental cost investigated, this zero-experiment benchmark achieved a lower mean economic objective than the evaluated mandatory-first-batch controllers.\nThis motivates extending the formulation to include an initial campaign initiation decision.\nAvoiding exploratory experiments does not imply eliminating safety testing, product qualification or regulatory validation."
+  },
+  {
+    "objectID": "battery-optimization.html#computational-reproduction",
+    "href": "battery-optimization.html#computational-reproduction",
+    "title": "Learning when to stop",
+    "section": "Computational reproduction",
+    "text": "Computational reproduction\nBefore introducing new decision-making strategies, we independently reproduced the simulation framework and selected closed-loop optimization results of Attia et al. (2020).\n\n\n\nValidation metric\nResult\n\n\n\n\nCandidate protocol lifetimes reproduced\n224/224\n\n\nFour-stage lifetime comparisons\n40/40\n\n\nEight-stage lifetime comparisons\n80/80\n\n\nMean absolute reproduction error\n0 cycles\n\n\nPublished four-stage mean lifetime\n1172.8 cycles\n\n\nReproduced four-stage mean lifetime\n1172.8 cycles\n\n\n\n\nInteractive reproduction explorer\nExplore individual experimental trajectories and compare published and independently reproduced mean performance.\n\n\n\n\nHyperparameter sensitivity explorer\nThe original study investigated 210 hyperparameter configurations across ten random seeds, resulting in 2,100 simulated campaigns.\nThe investigated parameters are:\n\nInitial beta: initial confidence-bound multiplier.\nGamma: similarity between candidate protocols through the RBF kernel.\nEpsilon: decay of the confidence-bound multiplier.\n\n\n\nThe reference configuration uses an initial beta of 5, gamma of 1 and epsilon of 0.5.\nAfter four rounds, this configuration achieves a mean recommended lifetime of 1172.8 cycles, with a sample standard deviation of 28.58 cycles across ten seeds.\nThe reference configuration was independently reproduced across eight stages. The remaining configurations are an interactive reanalysis of the published sensitivity dataset.\nDownload the sensitivity summary data"
+  },
+  {
+    "objectID": "battery-optimization.html#supplementary-investigation",
+    "href": "battery-optimization.html#supplementary-investigation",
+    "title": "Learning when to stop",
+    "section": "Supplementary investigation",
+    "text": "Supplementary investigation\nA separate experiment investigated joint stopping and experimental allocation using five candidate allocation strategies.\nThe learned joint controller did not establish a consistent economic advantage over learned stopping with a prescribed CLO allocation strategy.\nThis negative result supports retaining the simpler stopping formulation as the primary research contribution."
+  },
+  {
+    "objectID": "battery-optimization.html#experimental-validation-and-limitations",
+    "href": "battery-optimization.html#experimental-validation-and-limitations",
+    "title": "Learning when to stop",
+    "section": "Experimental validation and limitations",
+    "text": "Experimental validation and limitations\nThe final belief comparison used 5,000 independent test campaigns, including 3,509 randomized landscapes and 1,491 exact original simulator landscapes.\nTraining, development, prior calibration and final evaluation used separate random seed ranges.\nImportant limitations include:\n\nSimulation-based rather than physical experimental validation.\nSynthetic historical landscapes and recurring simulator structures.\nGaussian observation noise with fixed standard deviation.\nFixed batch sizes and experimental durations.\nUncalibrated economic costs.\nCompact belief features that do not guarantee an exact Markov representation.\nNo exact dynamic programming benchmark.\nPointwise confidence intervals that do not account for multiple comparisons or retraining uncertainty.\n\nThe project should be interpreted as a reproducible decision-support research prototype, not a production-ready autonomous battery development system."
+  },
+  {
+    "objectID": "battery-optimization.html#conclusion",
+    "href": "battery-optimization.html#conclusion",
+    "title": "Learning when to stop",
+    "section": "Conclusion",
+    "text": "Conclusion\nThe principal contribution is the formulation of experimental resource consumption as a sequential economic decision.\nWithin the investigated environment, better belief estimation and adaptive stopping provide substantial benefits. Reinforcement learning adds context-dependent value by approximating the immediate and long-term consequences of information acquisition.\nThe broader objective is to identify where mathematical modeling, optimization and learning can create measurable value in real decision systems."
+  },
+  {
+    "objectID": "battery-optimization.html#references",
+    "href": "battery-optimization.html#references",
+    "title": "Learning when to stop",
+    "section": "References",
+    "text": "References\nAttia, P. M., et al. (2020). Closed-loop optimization of fast-charging protocols for batteries with machine learning. Nature, 578, 397–402.\nOriginal publication\nOriginal computational research repository\nSeverson et al. battery lifetime prediction dataset"
+  }
+]
