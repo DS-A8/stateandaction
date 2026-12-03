@@ -75,35 +75,6 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 </head>
 
@@ -148,31 +119,13 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-overview" id="toc-research-overview" class="nav-link active" data-scroll-target="#research-overview">Research overview</a>
+  <li><a href="#research-overview" id="toc-research-overview" class="nav-link active" data-scroll-target="#research-overview">Research overview</a></li>
+  <li><a href="#experimental-efficiency-explorer" id="toc-experimental-efficiency-explorer" class="nav-link" data-scroll-target="#experimental-efficiency-explorer">Experimental efficiency explorer</a>
   <ul class="collapse">
-  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
+  <li><a href="#what-do-the-metrics-mean" id="toc-what-do-the-metrics-mean" class="nav-link" data-scroll-target="#what-do-the-metrics-mean">What do the metrics mean?</a></li>
   </ul></li>
-  <li><a href="#experimental-efficiency-explorer" id="toc-experimental-efficiency-explorer" class="nav-link" data-scroll-target="#experimental-efficiency-explorer">Experimental efficiency explorer</a></li>
-  <li><a href="#research-contributions" id="toc-research-contributions" class="nav-link" data-scroll-target="#research-contributions">Research contributions</a></li>
-  <li><a href="#mathematical-formulation" id="toc-mathematical-formulation" class="nav-link" data-scroll-target="#mathematical-formulation">Mathematical formulation</a></li>
-  <li><a href="#learning-the-value-of-experimentation" id="toc-learning-the-value-of-experimentation" class="nav-link" data-scroll-target="#learning-the-value-of-experimentation">Learning the value of experimentation</a></li>
-  <li><a href="#improving-belief-quality" id="toc-improving-belief-quality" class="nav-link" data-scroll-target="#improving-belief-quality">Improving belief quality</a></li>
-  <li><a href="#where-does-the-economic-value-come-from" id="toc-where-does-the-economic-value-come-from" class="nav-link" data-scroll-target="#where-does-the-economic-value-come-from">Where does the economic value come from?</a>
-  <ul class="collapse">
-  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
-  </ul></li>
-  <li><a href="#business-implications" id="toc-business-implications" class="nav-link" data-scroll-target="#business-implications">Business implications</a>
-  <ul class="collapse">
-  <li><a href="#should-experimentation-begin-at-all" id="toc-should-experimentation-begin-at-all" class="nav-link" data-scroll-target="#should-experimentation-begin-at-all">Should experimentation begin at all?</a></li>
-  </ul></li>
-  <li><a href="#computational-reproduction" id="toc-computational-reproduction" class="nav-link" data-scroll-target="#computational-reproduction">Computational reproduction</a>
-  <ul class="collapse">
-  <li><a href="#interactive-reproduction-explorer" id="toc-interactive-reproduction-explorer" class="nav-link" data-scroll-target="#interactive-reproduction-explorer">Interactive reproduction explorer</a></li>
-  <li><a href="#hyperparameter-sensitivity-explorer" id="toc-hyperparameter-sensitivity-explorer" class="nav-link" data-scroll-target="#hyperparameter-sensitivity-explorer">Hyperparameter sensitivity explorer</a></li>
-  </ul></li>
-  <li><a href="#supplementary-investigation" id="toc-supplementary-investigation" class="nav-link" data-scroll-target="#supplementary-investigation">Supplementary investigation</a></li>
-  <li><a href="#experimental-validation-and-limitations" id="toc-experimental-validation-and-limitations" class="nav-link" data-scroll-target="#experimental-validation-and-limitations">Experimental validation and limitations</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#understanding-the-controllers" id="toc-understanding-the-controllers" class="nav-link" data-scroll-target="#understanding-the-controllers">Understanding the controllers</a></li>
+  <li><a href="#explore-the-research-methodology" id="toc-explore-the-research-methodology" class="nav-link" data-scroll-target="#explore-the-research-methodology">Explore the research methodology</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -183,7 +136,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Learning when to stop</h1>
-<p class="subtitle lead">Resource-aware sequential decision-making in battery fast-charging optimization</p>
+<p class="subtitle lead">Belief estimation and reinforcement learning for resource-aware battery experimentation</p>
 </div>
 
 
@@ -202,278 +155,63 @@ window.Quarto = {
 
 <section id="research-overview" class="level2">
 <h2 class="anchored" data-anchor-id="research-overview">Research overview</h2>
-<p>Developing high-performance battery charging protocols requires expensive experimentation, limited laboratory capacity and decisions under uncertainty.</p>
-<p>This research investigates how sequential decision modeling, belief estimation and reinforcement learning can improve the economic efficiency of battery development campaigns.</p>
-<p>Building upon the published closed-loop optimization framework of Attia et al.&nbsp;(2020), we extend experimental allocation into an adaptive stopping problem: given our current knowledge, is another experimental round worth its cost?</p>
-<section id="key-findings" class="level3">
-<h3 class="anchored" data-anchor-id="key-findings">Key findings</h3>
-<p>At an illustrative experimental cost of five lifetime-cycle equivalents per round, the combined approach using an empirical belief and fitted Q-learning achieved the following results relative to the original fixed-budget simulation benchmark:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Metric</th>
-<th style="text-align: right;">Fixed budget</th>
-<th style="text-align: right;">Adaptive approach</th>
-<th style="text-align: right;">Reduction</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Mean campaign duration</td>
-<td style="text-align: right;">16 days</td>
-<td style="text-align: right;">7.40 days</td>
-<td style="text-align: right;">53.7%</td>
-</tr>
-<tr class="even">
-<td>Scheduled battery tests</td>
-<td style="text-align: right;">192</td>
-<td style="text-align: right;">88.82</td>
-<td style="text-align: right;">53.7%</td>
-</tr>
-<tr class="odd">
-<td>Mean recommendation regret</td>
-<td style="text-align: right;">40.41</td>
-<td style="text-align: right;">24.84</td>
-<td style="text-align: right;">38.5%</td>
-</tr>
-<tr class="even">
-<td>Economic objective</td>
-<td style="text-align: right;">60.41</td>
-<td style="text-align: right;">34.09</td>
-<td style="text-align: right;">43.6%</td>
-</tr>
-</tbody>
-</table>
-<p>Results are based on 5,000 paired simulated campaigns. Duration estimates assume four days per experimental round and 48 parallel testing channels.</p>
-<p>The economic improvement was 26.327 lifetime-cycle equivalents, with a paired 95% bootstrap confidence interval of [25.146, 27.476].</p>
-<p>These are simulation-based findings, not independently demonstrated reductions in physical battery development time.</p>
-</section>
+<p>How much experimental evidence is worth acquiring before making a technical decision? Building on Attia et al.&nbsp;(2020), this project investigates how statistical learning, stochastic optimal control and reinforcement learning can improve battery fast-charging development.</p>
+<p>In the matched simulation evaluation, at an illustrative cost of five lifetime-cycle equivalents per round, empirical Bayesian myopic control reduced mean campaign duration from <strong>16 to 8.80 days</strong> while reducing recommendation regret relative to the original fixed-budget controller.</p>
+<p><a href="https://github.com/DS-A8/battery-campaign-optimization">Explore the project repository</a></p>
 </section>
 <section id="experimental-efficiency-explorer" class="level2">
 <h2 class="anchored" data-anchor-id="experimental-efficiency-explorer">Experimental efficiency explorer</h2>
-<p>The original study demonstrated the potential of accelerated, closed-loop experimentation to identify promising charging protocols within a 16-day campaign.</p>
-<p>Our extension investigates whether experimental campaigns can terminate earlier when the expected value of additional information no longer justifies its cost.</p>
-<p>Select an experimental cost and performance metric to compare fixed-budget, Bayesian and learned stopping strategies.</p>
-<iframe src="figures/experimental_efficiency.html" width="100%" height="880" style="border:0;" title="Interactive experimental efficiency comparison">
-</iframe>
-<p>The number of tests represents scheduled battery experiments, not necessarily unique charging protocols. Retesting is permitted across rounds.</p>
-<p>The zero-experiment benchmark represents a recommendation based exclusively on historical knowledge. It is an external comparison rather than an admissible policy in the mandatory-first-batch formulation.</p>
-<p><a href="figures/experimental_efficiency.csv">Download the experimental efficiency data</a></p>
-</section>
-<section id="research-contributions" class="level2">
-<h2 class="anchored" data-anchor-id="research-contributions">Research contributions</h2>
-<p>The investigation distinguishes three complementary sources of value:</p>
-<ol type="1">
-<li><strong>Sequential decision modeling:</strong> make experimental budget consumption an explicit decision rather than a predetermined constraint.</li>
-<li><strong>Belief estimation:</strong> improve the representation of battery performance and uncertainty using historical simulated knowledge.</li>
-<li><strong>Reinforcement learning:</strong> approximate the immediate and future value of experimental information from simulated experience.</li>
-</ol>
-<p>The objective is not to establish that reinforcement learning is always superior to classical optimization. It is to investigate when additional decision-making sophistication creates measurable value.</p>
-</section>
-<section id="mathematical-formulation" class="level2">
-<h2 class="anchored" data-anchor-id="mathematical-formulation">Mathematical formulation</h2>
-<p>The experimental environment contains 224 candidate fast-charging protocols. Each protocol has an unknown expected battery lifetime.</p>
-<p>The controller maintains a Gaussian belief over these lifetimes:</p>
-<p><span class="math display">\[
-b_t=(\mu_t,\Sigma_t,T-t).
-\]</span></p>
-<p>After a mandatory initial batch, the controller can stop and recommend a charging protocol or continue with another batch of 48 experiments.</p>
-<p>Observations update the belief through Bayesian conditioning:</p>
-<p><span class="math display">\[
-y_t=H_t f+w_t,
-\qquad
-w_t\sim\mathcal{N}(0,\sigma^2I).
-\]</span></p>
-<p>Here, <span class="math inline">\(f\)</span> represents the latent protocol lifetimes and <span class="math inline">\(H_t\)</span> selects the tested protocols.</p>
-<p>The objective balances experimental resource consumption against recommendation quality:</p>
-<p><span class="math display">\[
-\min_\pi
-\mathbb{E}_\pi[c_e\tau+R_\tau],
-\]</span></p>
-<p>where <span class="math inline">\(c_e\)</span> is the cost per experimental round, <span class="math inline">\(\tau\)</span> is the stopping stage, and</p>
-<p><span class="math display">\[
-R_\tau=\max_i f_i-f_{\hat{i}_\tau}
-\]</span></p>
-<p>is the regret associated with the recommended protocol.</p>
-<p>Under the Bayesian model, the expected stopping loss is</p>
-<p><span class="math display">\[
-g(b)=
-\mathbb{E}[\max_i f_i\mid b]
--\max_i\mu_i.
-\]</span></p>
-<p>The corresponding Bellman equation is</p>
-<p><span class="math display">\[
-V_t(b)=
-\min\left\{
-g(b),
-c_e+\mathbb{E}[V_{t+1}(b')\mid b]
-\right\}.
-\]</span></p>
-<p>The formulation creates value independently of the solution method. Classical dynamic programming would be a natural approach if the Bellman recursion were computationally tractable.</p>
-<p>Continuous observations, high-dimensional beliefs and outcome-dependent experimental allocations motivate approximate value functions.</p>
-</section>
-<section id="learning-the-value-of-experimentation" class="level2">
-<h2 class="anchored" data-anchor-id="learning-the-value-of-experimentation">Learning the value of experimentation</h2>
-<p>Three adaptive stopping approaches were investigated:</p>
+<p>Select the cost of an experimental round and the performance metric. Lower values are preferable for every displayed metric, but fewer tests alone do not imply better recommendations.</p>
+<iframe id="efficiency-explorer" src="figures/experimental_efficiency.html" width="100%" height="1250" style="border:0; display:block; margin-bottom:1rem;" title="Interactive experimental efficiency comparison"></iframe>
+<p>All displayed policies use the matched final joint-evaluation population of 5,000 simulated campaigns. Each round schedules 48 battery tests over four days; repeated protocols are permitted. The cost is hypothetical, not a measured laboratory expenditure. Zero cost is a diagnostic limiting case that isolates recommendation quality. Resource-saving indicators summarize the comparison against the original fixed-budget baseline; the selected adaptive controller depends on experimental cost.</p>
+<p><a href="figures/experimental_efficiency.csv">Download the explorer data</a></p>
+<section id="what-do-the-metrics-mean" class="level3">
+<h3 class="anchored" data-anchor-id="what-do-the-metrics-mean">What do the metrics mean?</h3>
 <ul>
-<li>Bayesian myopic stopping estimates the expected immediate improvement under the current belief.</li>
-<li>Learned myopic stopping estimates realized immediate information value from simulated campaign experience.</li>
-<li>Fitted Q-learning additionally estimates the value of future continuation decisions.</li>
+<li><strong>Rounds, tests and days:</strong> completed batches, scheduled battery experiments and modeled campaign duration, respectively.</li>
+<li><strong>Regret:</strong> the lifetime difference between the best candidate and the recommended candidate, evaluated using simulator truth (unavailable to the deployed controller).</li>
+<li><strong>Economic cost:</strong> regret plus the cost of completed experimental rounds, in lifetime-cycle equivalents.</li>
 </ul>
-<p>The learned methods use a compact 22-feature representation of the belief and proposed experimental batch, together with the experimental cost.</p>
-<p>The continuation reward is defined as</p>
-<p><span class="math display">\[
-r_t=R_t-R_{t+1}-c_e.
-\]</span></p>
-<p>This reward telescopes across the remaining campaign, connecting local learning targets to the original economic objective.</p>
-<p>Fitted Q-learning uses backward, stage-dependent regression and cross-fitted continuation targets.</p>
-</section>
-<section id="improving-belief-quality" class="level2">
-<h2 class="anchored" data-anchor-id="improving-belief-quality">Improving belief quality</h2>
-<p>Initial experiments revealed discrepancies between Bayesian estimates of information value and realized improvements.</p>
-<p>This motivated a comparison of three belief models:</p>
-<ul>
-<li>The original stationary Gaussian belief.</li>
-<li>A calibrated stationary Gaussian belief.</li>
-<li>An empirical Gaussian belief estimated from 5,000 simulated historical landscapes.</li>
-</ul>
-<p>The empirical belief reduced mean posterior RMSE after four experimental rounds from 74.631 to 29.938 cycles in an independent diagnostic experiment.</p>
-<iframe src="figures/belief_diagnostics.html" width="100%" height="650" style="border:0;" title="Interactive belief diagnostics">
-</iframe>
-<p>These diagnostic comparisons allow experimental allocations to differ between belief models. The improvements therefore reflect the combined effects of belief estimation and belief-dependent information acquisition.</p>
-<p>The empirical prior exploits recurring structure in the simulated landscape distribution. Its transferability to new physical battery chemistries has not been established.</p>
-</section>
-<section id="where-does-the-economic-value-come-from" class="level2">
-<h2 class="anchored" data-anchor-id="where-does-the-economic-value-come-from">Where does the economic value come from?</h2>
-<p>At experimental cost five, holding the empirical belief fixed, optimizing the fixed experimental horizon and introducing Bayesian adaptive stopping reduced the mean economic objective from 40.397 to 35.481 without requiring a learned stopping controller.</p>
-<p>Learning immediate information value produced an additional improvement of 1.542 cycle equivalents.</p>
-<p>The incremental advantage of nonmyopic fitted Q-learning was smaller and depended on experimental cost and belief quality.</p>
-<iframe src="figures/contribution_explorer.html" width="100%" height="680" style="border:0;" title="Interactive economic contribution analysis">
-</iframe>
-<p>Positive differences favor the candidate method. Horizontal intervals represent pointwise 95% paired bootstrap confidence intervals based on 10,000 resamples.</p>
-<p>The randomized-landscape analysis helps distinguish performance on recurring original simulator structures from performance on synthetic variations.</p>
-<p><a href="figures/contribution_intervals.csv">Download the statistical comparison data</a></p>
-<section id="interpretation" class="level3">
-<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
-<p>Improving belief quality provided the largest economic improvement along the evaluated comparison path.</p>
-<p>Learning immediate information value remained useful at intermediate experimental costs. Nonmyopic planning provided additional measurable benefits in some conditions, but did not consistently outperform learned myopic stopping.</p>
-<p>A larger industrial problem involving longer horizons, more complex allocations and interdependent development decisions could strengthen the motivation for learned sequential control. This remains a research hypothesis rather than an established result.</p>
 </section>
 </section>
-<section id="business-implications" class="level2">
-<h2 class="anchored" data-anchor-id="business-implications">Business implications</h2>
-<p>The project addresses experimental investment under uncertainty.</p>
-<p>Potential industrial benefits include:</p>
-<ul>
-<li>Greater laboratory productivity through reduced experimental resource consumption.</li>
-<li>Earlier technical decisions and shorter exploratory development campaigns.</li>
-<li>Improved utilization of historical experimental knowledge.</li>
-<li>More systematic decisions about whether additional information justifies its acquisition cost.</li>
-</ul>
-<p>Experimental costs are expressed in lifetime-cycle equivalents. A company could calibrate these costs using laboratory expenditure, production volumes and the commercial value of battery durability.</p>
-<p>The results suggest that businesses should improve their information models and decision formulations before assuming that increasingly complex learning algorithms will provide additional economic value.</p>
-<section id="should-experimentation-begin-at-all" class="level3">
-<h3 class="anchored" data-anchor-id="should-experimentation-begin-at-all">Should experimentation begin at all?</h3>
-<p>The empirical prior alone achieved a mean recommendation regret of 30.944 cycles.</p>
-<p>At every positive experimental cost investigated, this zero-experiment benchmark achieved a lower mean economic objective than the evaluated mandatory-first-batch controllers.</p>
-<p>This motivates extending the formulation to include an initial campaign initiation decision.</p>
-<p>Avoiding exploratory experiments does not imply eliminating safety testing, product qualification or regulatory validation.</p>
+<section id="understanding-the-controllers" class="level2">
+<h2 class="anchored" data-anchor-id="understanding-the-controllers">Understanding the controllers</h2>
+<link rel="stylesheet" href="components/methodology.css">
+<div class="research-methodology">
+<details class="rm-section rm-controllers" name="rm-main"><summary><span><strong>Understanding the controllers</strong><small>Two belief models · six decision rules</small></span></summary><div class="rm-body"><div class="rm-grid"><div class="rm-tile original"><h4 class="anchored">Original belief</h4><p>Common initial mean of 947 cycles and kernel-based covariance, following the reference model.</p></div><div class="rm-tile empirical"><h4 class="anchored">Empirical belief</h4><p>Protocol-specific mean and covariance estimated from 5,000 simulated landscapes.</p></div></div><p>Both beliefs use Bayesian conditioning after observations. CLO allocates experiments using confidence bounds to distinguish promising protocols from uncertain challengers.</p><div class="rm-rule"><strong>Fixed-budget CLO</strong><div class="rm-equation">t &lt; 4</div><p>Always complete four CLO batches.</p></div><div class="rm-rule"><strong>Bayesian myopic</strong><div class="rm-equation">KG(s) &gt; cₑ</div><p>Continue when expected improvement in the best posterior mean exceeds batch cost.</p></div><div class="rm-rule"><strong>Learned myopic</strong><div class="rm-equation">Q̂ᴹ &gt; 0</div><p>Predict immediate regret reduction minus cost from simulated experience; allocate with CLO.</p></div><div class="rm-rule"><strong>Stopping FQI</strong><div class="rm-equation">Q̂ &gt; 0</div><p>Estimate immediate and future net benefits; allocate with CLO.</p></div><div class="rm-rule"><strong>Joint FQI</strong><div class="rm-equation">maxₐ Q̂(s,a) &gt; 0</div><p>Choose the highest-valued allocation among CLO, greedy, uncertainty sampling, random and UCB.</p></div><div class="rm-rule"><strong>Empirical prior alone</strong><div class="rm-equation">τ = 0</div><p>Recommend the highest initial posterior mean without testing.</p></div><p class="rm-note">All experimental controllers share a mandatory first batch and stop by round four. Prior alone is an external benchmark.</p></div></details></div>
 </section>
-</section>
-<section id="computational-reproduction" class="level2">
-<h2 class="anchored" data-anchor-id="computational-reproduction">Computational reproduction</h2>
-<p>Before introducing new decision-making strategies, we independently reproduced the simulation framework and selected closed-loop optimization results of Attia et al.&nbsp;(2020).</p>
+<section id="explore-the-research-methodology" class="level2">
+<h2 class="anchored" data-anchor-id="explore-the-research-methodology">Explore the research methodology</h2>
+<div class="research-methodology"><p>Select a topic to explore the models and decisions behind the results.</p><details class="rm-section" name="rm-main"><summary><span class="rm-number">01</span><span><strong>Research question</strong><small>Why decisions are sequential</small></span></summary><div class="rm-body"><p>Every observation changes what we know and which experiment is worth conducting next. We optimize the process of discovering a suitable charging protocol, rather than directly controlling the charging process.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">02</span><span><strong>Industrial opportunity</strong><small>Experimental resources and decision value</small></span></summary><div class="rm-body"><p>Battery manufacturers and research laboratories have limited testing capacity. Adaptive control could free equipment and shorten development cycles.</p><div class="rm-grid"><div class="rm-tile"><b>48</b><small>Parallel channels</small></div><div class="rm-tile"><b>4 days</b><small>Per round</small></div><div class="rm-tile"><b>192</b><small>Channel-days per round</small></div></div><p>Laboratory expenditure and the commercial value of battery durability can calibrate the economic objective, with implementation costs and operational constraints incorporated into future decisions.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">03</span><span><strong>Real system and simulator</strong><small>Explore the ten-minute charging constraint</small></span></summary><div class="rm-body"><p>Four charging rates cover successive 20-percentage-point state-of-charge intervals. The first three determine the fourth.</p><div class="rm-equation">Σ 0.2/Cⱼ = 1/6 hour</div><div class="rm-demo" id="charge"><h4 class="anchored">Design a charging protocol</h4><label class="rm-select">Rate C1<select id="rate0"><option value="3.6">3.6 C</option><option value="4">4 C</option><option value="4.4">4.4 C</option><option value="4.8">4.8 C</option><option value="5.2">5.2 C</option><option value="5.6">5.6 C</option><option value="6" selected="">6 C</option><option value="7">7 C</option><option value="8">8 C</option></select></label><label class="rm-select">Rate C2<select id="rate1"><option value="3.6">3.6 C</option><option value="4">4 C</option><option value="4.4" selected="">4.4 C</option><option value="4.8">4.8 C</option><option value="5.2">5.2 C</option><option value="5.6">5.6 C</option><option value="6">6 C</option><option value="7">7 C</option></select></label><label class="rm-select">Rate C3<select id="rate2"><option value="3.6">3.6 C</option><option value="4">4 C</option><option value="4.4" selected="">4.4 C</option><option value="4.8">4.8 C</option><option value="5.2">5.2 C</option><option value="5.6">5.6 C</option></select></label><p id="charge-result" class="rm-result" aria-live="polite"></p><svg id="charge-chart" viewbox="0 0 640 300" role="img" aria-label="Interactive chart"></svg><button type="button" id="charge-reset">Reset</button></div><p>Current → resistive heating → temperature evolution → modeled degradation → estimated lifetime. This demonstration checks feasibility, not lifetime.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">04</span><span><strong>Baseline and verification</strong><small>Establishing implementation fidelity</small></span></summary><div class="rm-body">
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Validation metric</th>
-<th style="text-align: right;">Result</th>
+<th data-quarto-table-cell-role="th">Verification</th>
+<th data-quarto-table-cell-role="th">Agreement</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Candidate protocol lifetimes reproduced</td>
-<td style="text-align: right;">224/224</td>
+<td>Deterministic lifetimes</td>
+<td>224/224</td>
 </tr>
 <tr class="even">
-<td>Four-stage lifetime comparisons</td>
-<td style="text-align: right;">40/40</td>
+<td>Historical stage-level results</td>
+<td>80/80</td>
 </tr>
 <tr class="odd">
-<td>Eight-stage lifetime comparisons</td>
-<td style="text-align: right;">80/80</td>
-</tr>
-<tr class="even">
-<td>Mean absolute reproduction error</td>
-<td style="text-align: right;">0 cycles</td>
-</tr>
-<tr class="odd">
-<td>Published four-stage mean lifetime</td>
-<td style="text-align: right;">1172.8 cycles</td>
-</tr>
-<tr class="even">
-<td>Reproduced four-stage mean lifetime</td>
-<td style="text-align: right;">1172.8 cycles</td>
+<td>Ordered allocation selections (one validation campaign)</td>
+<td>192/192</td>
 </tr>
 </tbody>
 </table>
-<section id="interactive-reproduction-explorer" class="level3">
-<h3 class="anchored" data-anchor-id="interactive-reproduction-explorer">Interactive reproduction explorer</h3>
-<p>Explore individual experimental trajectories and compare published and independently reproduced mean performance.</p>
-<iframe src="figures/reproduction.html" width="100%" height="700" style="border:0;" title="Interactive battery optimization reproduction results">
-</iframe>
-</section>
-<section id="hyperparameter-sensitivity-explorer" class="level3">
-<h3 class="anchored" data-anchor-id="hyperparameter-sensitivity-explorer">Hyperparameter sensitivity explorer</h3>
-<p>The original study investigated 210 hyperparameter configurations across ten random seeds, resulting in 2,100 simulated campaigns.</p>
-<p>The investigated parameters are:</p>
-<ul>
-<li>Initial beta: initial confidence-bound multiplier.</li>
-<li>Gamma: similarity between candidate protocols through the RBF kernel.</li>
-<li>Epsilon: decay of the confidence-bound multiplier.</li>
-</ul>
-<iframe src="figures/sensitivity.html" width="100%" height="820" style="border:0;" title="Interactive hyperparameter sensitivity analysis">
-</iframe>
-<p>The reference configuration uses an initial beta of 5, gamma of 1 and epsilon of 0.5.</p>
-<p>After four rounds, this configuration achieves a mean recommended lifetime of 1172.8 cycles, with a sample standard deviation of 28.58 cycles across ten seeds.</p>
-<p>The reference configuration was independently reproduced across eight stages. The remaining configurations are an interactive reanalysis of the published sensitivity dataset.</p>
-<p><a href="figures/sensitivity_summary.csv">Download the sensitivity summary data</a></p>
-</section>
-</section>
-<section id="supplementary-investigation" class="level2">
-<h2 class="anchored" data-anchor-id="supplementary-investigation">Supplementary investigation</h2>
-<p>A separate experiment investigated joint stopping and experimental allocation using five candidate allocation strategies.</p>
-<p>The learned joint controller did not establish a consistent economic advantage over learned stopping with a prescribed CLO allocation strategy.</p>
-<p>This negative result supports retaining the simpler stopping formulation as the primary research contribution.</p>
-</section>
-<section id="experimental-validation-and-limitations" class="level2">
-<h2 class="anchored" data-anchor-id="experimental-validation-and-limitations">Experimental validation and limitations</h2>
-<p>The final belief comparison used 5,000 independent test campaigns, including 3,509 randomized landscapes and 1,491 exact original simulator landscapes.</p>
-<p>Training, development, prior calibration and final evaluation used separate random seed ranges.</p>
-<p>Important limitations include:</p>
-<ul>
-<li>Simulation-based rather than physical experimental validation.</li>
-<li>Synthetic historical landscapes and recurring simulator structures.</li>
-<li>Gaussian observation noise with fixed standard deviation.</li>
-<li>Fixed batch sizes and experimental durations.</li>
-<li>Uncalibrated economic costs.</li>
-<li>Compact belief features that do not guarantee an exact Markov representation.</li>
-<li>No exact dynamic programming benchmark.</li>
-<li>Pointwise confidence intervals that do not account for multiple comparisons or retraining uncertainty.</li>
-</ul>
-<p>The project should be interpreted as a reproducible decision-support research prototype, not a production-ready autonomous battery development system.</p>
-</section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>The principal contribution is the formulation of experimental resource consumption as a sequential economic decision.</p>
-<p>Within the investigated environment, better belief estimation and adaptive stopping provide substantial benefits. Reinforcement learning adds context-dependent value by approximating the immediate and long-term consequences of information acquisition.</p>
-<p>The broader objective is to identify where mathematical modeling, optimization and learning can create measurable value in real decision systems.</p>
+<p>Ten seeds and eight historical stages were used for reproduction. This establishes implementation fidelity, not physical validity.</p><p>The four-stage mean lifetime was 1172.8 cycles in both the reference and reproduced runs.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">05</span><span><strong>Experimental investigation</strong><small>Six phases of research</small></span></summary><div class="rm-body"><div class="rm-pipeline"><details name="rm-phase"><summary>1. Reproduction</summary><p>Establish a trustworthy baseline.</p></details><details name="rm-phase"><summary>2. Adaptive stopping</summary><p>Predicted information gains sometimes exceeded realized improvements.</p></details><details name="rm-phase"><summary>3. Economic learning</summary><p>Learn continuation values from simulated experience.</p></details><details name="rm-phase"><summary>4. Joint allocation</summary><p>A larger action space did not establish superior performance.</p></details><details name="rm-phase"><summary>5. Belief learning</summary><p>Estimate a more informative prior.</p></details><details name="rm-phase"><summary>6. Reevaluation</summary><p>Better beliefs deliver larger improvements; prior-only motivates adaptive initiation.</p></details></div><p>Prior calibration, training, development and final evaluation use separate seed ranges. The final explorer compares controllers on 5,000 matched synthetic campaigns with Gaussian observation noise and batch-level decisions. The empirical prior incorporates additional simulated historical information.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">06</span><span><strong>Belief-state model</strong><small>Watch information change the posterior</small></span></summary><div class="rm-body"><p>The full Gaussian belief contains the mean, covariance and remaining budget.</p><div class="rm-equation">sₜ = (μₜ, Σₜ, 4 − t); y = Hₐ f + w</div><div class="rm-demo" id="bayes"><h4 class="anchored">Observe a battery experiment</h4><p class="rm-note">Single-protocol Gaussian illustration. Reference prior mean 947, SD 164 cycles.</p><svg id="bayes-chart" viewbox="0 0 640 300" role="img" aria-label="Interactive chart"></svg><label class="rm-control" for="obs"><span>Observed lifetime</span><output id="obs-out">1100</output></label><input id="obs" type="range" min="600" max="1300" step="10" value="1100"><label class="rm-control" for="noise"><span>Observation noise SD</span><output id="noise-out">164</output></label><input id="noise" type="range" min="60" max="300" step="1" value="164"><p class="rm-result" id="bayes-result" aria-live="polite"></p><button type="button" id="bayes-reset">Reset</button></div><p>In the full model, covariance transfers information between protocols. The full belief is Markov under the assumed model; compressed FQI features need not be sufficient.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">07</span><span><strong>Economic objective</strong><small>Trade recommendation quality against cost</small></span></summary><div class="rm-body"><div class="rm-equation">J = E[Rτ + cₑτ]</div><p>Regret is the difference between the best true lifetime and the recommended lifetime. The cost is measured in lifetime-cycle equivalents.</p><div class="rm-demo" id="economic"><h4 class="anchored">When is earlier stopping worthwhile?</h4><p class="rm-note">Hypothetical controllers: A has regret 38 and four rounds; B has regret 48 and two rounds.</p><svg id="economic-chart" viewbox="0 0 640 300" role="img" aria-label="Interactive chart"></svg><label class="rm-control" for="cost"><span>Cost per round</span><output id="cost-out">5</output></label><input id="cost" type="range" min="0" max="20" step="1" value="5"><p id="economic-result" class="rm-result" aria-live="polite"></p></div></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">08</span><span><strong>Bellman formulation</strong><small>The value of future decisions</small></span></summary><div class="rm-body"><div class="rm-equation">Vₜ(s) = min{g(s), cₑ + minₐ E[Vₜ₊₁(s′)]}</div><p>Stopping incurs expected regret g(s) = E[max f | s] − max μ. At stage four stopping is mandatory. Exact multistage Bayesian DP was not implemented.</p><div class="rm-demo" id="bellman"><h4 class="anchored">Myopic versus nonmyopic</h4><p class="rm-note">Hypothetical example: immediate expected gain 4; with probability ½ a second experiment offers gain 20, otherwise no opportunity.</p><label class="rm-select">Remaining rounds<select id="horizon"><option value="1">1</option><option value="2" selected="">2</option></select></label><label class="rm-control" for="tree-cost"><span>Cost per round</span><output id="tree-cost-out">8</output></label><input id="tree-cost" type="range" min="0" max="20" step="1" value="8"><svg id="tree-chart" viewbox="0 0 640 300" role="img" aria-label="Interactive chart"></svg><p id="tree-result" class="rm-result" aria-live="polite"></p></div></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">09</span><span><strong>Learning the statistical belief</strong><small>Generate a population of landscapes</small></span></summary><div class="rm-body"><p>Three simulator families are sampled equally. Thirty percent remain unchanged; seventy percent are randomized using global shifts, scaling around the mean and correlated perturbations.</p><div class="rm-equation">f̃ᵢ = max(100, f̄ + δ + α(fᵢ − f̄) + εᵢ)</div><div class="rm-demo" id="landscape"><h4 class="anchored">Explore landscape randomization</h4><p class="rm-note">Schematic landscape, not simulator output. Sinusoidal perturbations illustrate the effect of correlated changes.</p><svg id="land-chart" viewbox="0 0 640 300" role="img" aria-label="Interactive chart"></svg><label class="rm-control" for="shift"><span>Lifetime shift (cycles)</span><output id="shift-out">0</output></label><input id="shift" type="range" min="-100" max="100" step="10" value="0"><label class="rm-control" for="scale"><span>Scaling factor</span><output id="scale-out">1</output></label><input id="scale" type="range" min="0.6" max="1.4" step="0.1" value="1"><label class="rm-control" for="pert"><span>Illustrative perturbation amplitude</span><output id="pert-out">30</output></label><input id="pert" type="range" min="0" max="60" step="5" value="30"><p id="land-result" class="rm-result" aria-live="polite"></p><button type="button" id="land-reset">Reset</button></div><p>Estimate the initial mean and covariance from 5,000 landscapes. The actual generator uses correlated Gaussian perturbations with SD sampled from 10–60 cycles. The latent landscape stays fixed within a campaign; observation noise is separate.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">10</span><span><strong>Learning continuation values</strong><small>Backward fitted Q-iteration</small></span></summary><div class="rm-body"><div class="rm-equation">rₜ = Rₜ − Rₜ₊₁ − cₑ</div><p>Rewards telescope to terminal regret and experimental expenditure. Stopping has zero incremental value.</p><div class="rm-demo" id="fqi"><h4 class="anchored">Train backwards</h4><div class="rm-flow"><div id="stage-3">Stage 3<strong>Fit Q3</strong></div><div id="stage-2">Stage 2<strong>Fit Q2</strong></div><div id="stage-1">Stage 1<strong>Fit Q1</strong></div></div><div id="fqi-result" class="rm-result" aria-live="polite"></div><div class="rm-buttons"><button id="fqi-prev" type="button">Previous</button><button id="fqi-next" type="button">Next stage</button><button id="fqi-play" type="button">Play</button></div></div><p>ExtraTrees regressors use 22 observable features plus cost (and action for joint FQI). Simulator truth constructs training rewards only. Learned myopic omits the future-value term.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">11</span><span><strong>Key findings</strong><small>Interpret the comparative evidence</small></span></summary><div class="rm-body"><div class="rm-grid"><div class="rm-tile"><b>40.3%</b><small>Lower objective: original vs empirical Bayesian</small></div><div class="rm-tile"><b>53.9%</b><small>Fewer tests: empirical stopping FQI vs original fixed budget</small></div></div><p>At cost 5, better beliefs produced the largest improvement along the tested comparison path. Joint FQI did not establish superiority. The prior-only benchmark motivates adaptive initiation. At every positive cost tested, the prior-only benchmark achieved the lowest mean economic objective among evaluated policies.</p><p>At cost 5, empirical Bayesian control reduces the mean objective from 58.49 to 34.92. Empirical stopping FQI averages 7.37 days. Joint FQI achieves lower regret with a comparable economic objective: stopping-minus-joint difference −0.132 (paired pointwise 95% bootstrap interval [−0.697, 0.449]). Learned immediate-value estimation remains competitive with nonmyopic learning.</p></div></details><details class="rm-section" name="rm-main"><summary><span class="rm-number">12</span><span><strong>Next steps</strong><small>From simulation to deployment</small></span></summary><div class="rm-body"><p><strong>Physical validation:</strong> calibrate simulation-derived beliefs on real batteries.</p><p><strong>Economic calibration:</strong> include laboratory and prior-acquisition costs.</p><p><strong>Adaptive control:</strong> campaign initiation and per-cell stopping from partial traces.</p><p><strong>Learning efficiency:</strong> investigate transferable belief acquisition and value-function accuracy.</p></div></details>
+</div>
+<script defer="" src="components/methodology.js"></script>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
-<p>Attia, P. M., et al.&nbsp;(2020). Closed-loop optimization of fast-charging protocols for batteries with machine learning. <em>Nature</em>, 578, 397–402.</p>
-<p><a href="https://doi.org/10.1038/s41586-020-1994-5">Original publication</a></p>
-<p><a href="https://github.com/chueh-ermon/battery-fast-charging-optimization">Original computational research repository</a></p>
+<p>Attia, P. M., et al.&nbsp;(2020). Closed-loop optimization of fast-charging protocols for batteries with machine learning. <em>Nature</em>, 578, 397–402. <a href="https://doi.org/10.1038/s41586-020-1994-5">Publication</a> · <a href="https://github.com/chueh-ermon/battery-fast-charging-optimization">Reference implementation</a> · <a href="https://github.com/DS-A8/battery-campaign-optimization">Project repository</a></p>
 <p><a href="https://data.matr.io/1/">Severson et al.&nbsp;battery lifetime prediction dataset</a></p>
 
 
